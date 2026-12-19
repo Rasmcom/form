@@ -320,10 +320,10 @@ body.pdf-export .teacher-sign-canvas{
     <div class="input-grid">
       <div class="field system-hidden"><label class="lbl">اسم المدرسة</label><input id="schoolName" class="fi" value=""></div>
       <div class="field system-hidden"><label class="lbl">الإدارة العامة للتعليم</label><input id="eduAdmin" class="fi" value="الإدارة العامة للتعليم بمنطقة"></div>
-      <div class="field"><label class="lbl">العام الدراسي</label><input id="schoolYear" class="fi" value="١٤٤٧ هـ"></div>
+      <div class="field"><label class="lbl">العام الدراسي (يُحدَّث تلقائيًا)</label><input id="schoolYear" class="fi" value="١٤٤٨ هـ" readonly></div>
       <div class="field"><label class="lbl">الفترة الدراسية</label><input id="studyPeriod" class="fi" value="الثانية"></div>
       <div class="field"><label class="lbl">الدور</label><input id="examRound" class="fi" value="الأول"></div>
-      <div class="field"><label class="lbl">الفصل الدراسي</label><input id="termName" class="fi" value="الثاني"></div>
+      <div class="field"><label class="lbl">الفصل الدراسي</label><select id="termName" class="fi"><option value="الأول">الأول</option><option value="الثاني">الثاني</option></select></div>
       <div class="field system-hidden"><label class="lbl">مدير المدرسة</label><input id="principalName" class="fi" value=""></div>
       <div class="field system-hidden"><label class="lbl">رئيس لجنة الاختبارات</label><input id="committeeName" class="fi" value=""></div>
     </div>
@@ -2171,12 +2171,37 @@ function browserPrint(){
 
 
 const STORAGE_KEY='takleef_moalmeen_aselah_v29_local_state';
+// العام الدراسي يبدأ في أغسطس، ويُسمّى بالسنة الهجرية (أم القرى) عند بدايته؛
+// فيبقى ١٤٤٨ حتى نهاية العام في يونيو ٢٠٢٧ ولو دخلت سنة ١٤٤٩ الهجرية قبل ذلك.
+function toArDigitsAY(n){return String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);}
+function academicYear(now){
+  try{
+    const startY=now.getMonth()>=7?now.getFullYear():now.getFullYear()-1;
+    const parts=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{year:'numeric'}).formatToParts(new Date(startY,7,25));
+    const y=parseInt(parts.find(p=>p.type==='year').value,10);
+    return (y>1440&&y<1600)?y:1448;
+  }catch(e){return 1448;}
+}
+function academicYearText(){return toArDigitsAY(academicYear(new Date()))+' هـ';}
+// الاختيار المبدئي: الفصل الأول من أغسطس حتى منتصف يناير، والثاني بعده
+function defaultTerm(now){
+  const m=now.getMonth(),d=now.getDate();
+  return (m>=7||(m===0&&d<17))?'الأول':'الثاني';
+}
+// يثبّت العام الحالي دائمًا، ويُبقي الفصل الذي اختاره المستخدم ما دام محفوظًا لهذا العام نفسه
+function applyAcademicDefaults(){
+  const yEl=$('schoolYear'), tEl=$('termName');
+  const current=academicYearText();
+  const savedYear=yEl?cleanText(yEl.value):'';
+  if(tEl && (savedYear!==current || !['الأول','الثاني'].includes(tEl.value))) tEl.value=defaultTerm(new Date());
+  if(yEl) yEl.value=current;
+}
 const DEFAULT_META_VALUES={
   eduAdmin:'الإدارة العامة للتعليم بمنطقة',
-  schoolYear:'١٤٤٧ هـ',
+  schoolYear:academicYearText(),
   studyPeriod:'الثانية',
   examRound:'الأول',
-  termName:'الثاني'
+  termName:defaultTerm(new Date())
 };
 function applyDefaultMetaValues(force=false){
   Object.entries(DEFAULT_META_VALUES).forEach(([id,value])=>{
@@ -2240,7 +2265,7 @@ function attachAutoSave(){
   window.addEventListener('beforeunload',saveAppState);
 }
 
-window.addEventListener('load',()=>{loadAppState();applyDefaultMetaValues(false);attachAutoSave();renderEditor();buildPagesFromEditor();});
+window.addEventListener('load',()=>{loadAppState();applyDefaultMetaValues(false);applyAcademicDefaults();attachAutoSave();renderEditor();buildPagesFromEditor();saveAppState();});
   function refreshMobileLayout(){
   const wrap = document.getElementById('pages');
   if(!wrap) return;
