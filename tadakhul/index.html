@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بطاقة التدخلات العاجلة - النشاط الطلابي</title>
+<meta name="description" content="بطاقة التدخلات العاجلة للمدارس الأولى بالتحسين ومتابعة التنفيذ - قسم النشاط الطلابي. يعبّئ المشرف زياراته لكل مدرسة ويحفظها وينسخها ويرفعها للاعتماد.">
+<link rel="icon" href="moe-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.home{padding-bottom:60px}
+.hello{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:20px 0 14px}
+.hello h2{font-size:22px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stats b{display:block;font:700 24px/1.2 Cairo,sans-serif;color:var(--pri)}
+.stats span{font-size:13px;color:var(--mut)}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.alert{border-radius:14px;padding:12px 14px;margin-bottom:14px;background:var(--red2);color:var(--red)}
+.alert h3{font-size:16px;margin-bottom:6px}
+.alert .it{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--red) 25%,transparent)}
+.alert .it p{margin:0;color:var(--ink);font-size:14.5px}
+.school{margin-bottom:14px;overflow:hidden}
+.school .sh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.school .sh h3{font-size:17px}
+.school .sh .meta{color:var(--mut);font-size:13.5px}
+.school .sh .acts{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
+.vrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
+.vrow:last-child{border-bottom:0}
+.vrow .vn{font-weight:700;min-width:84px}
+.vrow .vd{color:var(--mut);font-size:14px}
+.vrow .acts{margin-inline-start:auto;display:flex;gap:6px}
+.empty{padding:14px 16px;color:var(--mut);font-size:14.5px}
+.blank{text-align:center;padding:40px 20px}
+.blank p{color:var(--mut);margin:8px 0 16px}
+
+.vbar{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.vbar .wrap{display:flex;gap:10px;align-items:center;padding-block:8px}
+.vbar h2{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbar .save{margin-inline-start:auto;color:var(--mut);font-size:13px;white-space:nowrap}
+.nav{border-bottom:1px solid var(--line);background:var(--bg)}
+.nav .scroll{display:flex;gap:6px;padding:8px max(4vw,14px);max-width:900px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+@media(min-width:900px){.nav .scroll{flex-wrap:wrap}}
+.nav button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:36px}
+.banner{border-radius:14px;padding:12px 14px;margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.banner p{margin:0;flex:1 1 260px}
+.banner.ret{background:var(--red2);color:var(--red)}
+.banner.sub{background:var(--amb2);color:var(--amb)}
+.banner.ok{background:var(--ok2);color:var(--ok)}
+.banner b{color:inherit}
+.howto{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--pri2);font-size:14.5px}
+#form{padding-bottom:110px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:16px 0;overflow:hidden;scroll-margin-top:120px}
+.sec>h2{font-size:17px;color:var(--pri);padding:13px 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,transparent,var(--pri2))}
+.body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;padding:16px 18px 20px}
+.full{grid-column:1/-1}
+@media(max-width:640px){.body{grid-template-columns:minmax(0,1fr);padding:14px}}
+.fld{display:flex;flex-direction:column;gap:6px;border:0;margin:0;padding:0}
+.fld>label,.fld>legend{font-weight:700;font-size:14.5px;padding:0}
+.fld small{font-weight:400;color:var(--mut);font-size:13px;margin-inline-start:6px}
+.hint{color:var(--mut);font-size:13px}
+.note{grid-column:1/-1;margin:0;color:var(--mut);font-size:14px}
+.sub{grid-column:1/-1;font-size:15.5px;padding-top:6px;border-top:1px dashed var(--line)}
+.sub:first-child{border:0;padding-top:0}
+.date{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.date input{width:64px;text-align:center}
+.date input[data-p=y]{width:84px}
+.date .wd{font-weight:700;color:var(--pri);margin-inline-start:6px}
+.date .wd.bad{color:var(--red);font-weight:500;font-size:14px}
+.ai .aibar{display:flex;flex-wrap:wrap;gap:8px}
+.sugg{border:1px solid var(--pri);border-radius:12px;background:var(--pri2);padding:12px 14px}
+.sugg .out{margin:0 0 10px;white-space:pre-line;line-height:1.8}
+.sugg .sbtn{display:flex;flex-wrap:wrap;gap:8px}
+.sugg.wait .out{color:var(--mut)}
+.sugg.err .out{color:var(--red)}
+.tests{display:grid;gap:12px}
+.dom{border:1px solid var(--line);border-radius:12px;padding:12px}
+.dom h3{font-size:15.5px;margin-bottom:8px}
+.dom .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px 10px}
+.dom .g>div{display:flex;flex-direction:column;justify-content:flex-end}
+.dom label{font-size:13px;color:var(--mut);display:block;margin-bottom:3px}
+.dom input.auto{background:var(--pri2);border-color:transparent;font-weight:700}
+.warn{grid-column:1/-1;margin:0;padding:10px 12px;border-radius:10px;background:var(--red2);color:var(--red);font-size:14px;font-weight:500}
+.ind{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px}
+.ind p{margin:0;font-size:15px}
+.ind b{color:var(--pri)}
+.grp{grid-column:1/-1;font-weight:700;color:var(--pri);font-size:14.5px;margin-top:4px}
+details.tl{grid-column:1/-1}
+details.tl summary{cursor:pointer;font-weight:700;color:var(--pri);min-height:40px;display:flex;align-items:center}
+.tlist{display:grid;gap:8px;margin-top:8px}
+.tlist div{border-inline-start:3px solid var(--pri);padding:4px 12px;font-size:14.5px}
+.tlist b{display:block}
+.act{position:fixed;inset-inline:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgb(0 0 0/.06)}
+.act .wrap{display:flex;gap:8px;align-items:center;padding-block:10px calc(10px + env(safe-area-inset-bottom))}
+@media(max-width:520px){.act .btn{flex:1;padding-inline:8px;font-size:14px}}
+.ro .aibar,.ro .sugg{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <img src="moe-logo.png" alt="وزارة التعليم">
+    <div>
+      <h1>بطاقة التدخلات العاجلة</h1>
+      <p>قسم النشاط الطلابي · المدارس الأولى بالتحسين ومتابعة التنفيذ</p>
+    </div>
+    <div class="who" id="who" hidden>
+      <button type="button" class="btn ghost sm" id="bSettings">إعداداتي</button>
+      <button type="button" class="btn ghost sm" id="bOut">خروج</button>
+    </div>
+  </div>
+  <div class="bar"></div>
+</header>
+
+<!-- الدخول والتسجيل -->
+<main id="vAuth" hidden>
+  <div class="card auth">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab="login">الدخول</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="reg">تسجيل مشرف جديد</button>
+    </div>
+    <form id="fLogin" class="fgrid" novalidate>
+      <div><label class="lb" for="lPhone">رقم الجوال</label><input id="lPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx"></div>
+      <div><label class="lb" for="lEmail">البريد الإلكتروني</label><input id="lEmail" type="email" autocomplete="email" dir="ltr" placeholder="name@example.com"></div>
+      <div><label class="lb" for="lPin">الرمز السري (٤ أرقام)</label><input id="lPin" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password"></div>
+      <p class="err" id="lErr" role="alert"></p>
+      <button class="btn" type="submit">دخول</button>
+      <p class="muted" style="margin:0;font-size:14px">نسيت الرمز؟ تواصل مع رئيس القسم ليعيّن لك رمزًا جديدًا.</p>
+    </form>
+    <form id="fReg" class="fgrid" novalidate hidden>
+      <div><label class="lb" for="rName">الاسم الكامل</label><input id="rName" autocomplete="name" placeholder="يظهر في البطاقة: اسم أخصائي النشاط الطلابي"></div>
+      <div><label class="lb" for="rPhone">رقم الجوال</label><input id="rPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx"></div>
+      <div><label class="lb" for="rEmail">البريد الإلكتروني</label><input id="rEmail" type="email" autocomplete="email" dir="ltr" placeholder="name@example.com"></div>
+      <div><label class="lb" for="rPin">اختر رمزًا سريًا من ٤ أرقام</label><input id="rPin" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>
+      <div><label class="lb" for="rPin2">أعد كتابة الرمز</label><input id="rPin2" class="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>
+      <p class="err" id="rErr" role="alert"></p>
+      <button class="btn" type="submit">تسجيل</button>
+    </form>
+    <p class="note-ok" id="rDone" hidden>تم تسجيلك. يصلك التفعيل من رئيس القسم، وبعدها تدخل بجوالك وبريدك ورمزك.</p>
+  </div>
+</main>
+
+<!-- الرئيسية: مدارسي وزياراتي -->
+<main id="vHome" class="wrap home" hidden>
+  <div class="hello"><h2 id="hName"></h2><button type="button" class="btn" id="bAddSchool">إضافة مدرسة</button></div>
+  <div class="stats" id="stats"></div>
+  <div id="alerts"></div>
+  <div id="schools"></div>
+</main>
+
+<!-- الزيارة -->
+<div id="vVisit" hidden>
+  <div class="vbar"><div class="wrap">
+    <button type="button" class="btn ghost sm" id="bBack">رجوع</button>
+    <h2 id="vTitle"></h2><span id="vChip"></span>
+    <span class="save" id="vSave" aria-live="polite"></span>
+  </div></div>
+  <nav class="nav" aria-label="أقسام البطاقة"><div class="scroll" id="nav"></div></nav>
+  <div class="wrap">
+    <div id="vBanner"></div>
+    <div class="howto" id="howto">اكتب التحدي أو الاحتياج بكلماتك كما هو في المدرسة، ثم اضغط <b>«صياغة تربوية»</b> لتصلك صياغة رسمية تختار اعتمادها. وفي حقول الإجراءات يقترح لك <b>«اقتراح إجراء»</b> معالجة مناسبة للتحدي الذي كتبته. تُحفظ تعبئتك تلقائيًا.</div>
+  </div>
+  <main class="wrap" id="form"></main>
+  <div class="act"><div class="wrap">
+    <button type="button" class="btn" id="bSubmit">رفع للاعتماد</button>
+    <button type="button" class="btn ghost" id="bPrev">معاينة وطباعة</button>
+    <button type="button" class="btn ghost" id="bCopy">نسخ لزيارة جديدة</button>
+  </div></div>
+</div>
+
+<script src="core.js"></script>
+<script>
+{
+const {$, $$, esc, api, msg, store, hijri, weekdayOf, SECTIONS, FIELDS, DOMAINS, COLS, INDS, IND_OPTS, TL, chip, sheetHTML, preview, toast, confirmBox, dateText, AR, fmtTime} = T;
+const TK = 'tadakhul-token';
+let token = store.get(TK), me = null, schools = [], V = null, S = {};
+const SPARK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg>';
+const call = (a, b) => api(a, b, token).catch(e => { if (e.code === 'auth' || e.code === 'pending' || e.code === 'disabled') { logout(e.code !== 'auth' ? msg(e) : ''); } throw e; });
+const show = id => { ['vAuth', 'vHome', 'vVisit'].forEach(v => $('#' + v).hidden = v !== id); $('#who').hidden = id === 'vAuth'; scrollTo(0, 0); };
+
+/* ---------- الدخول والتسجيل ---------- */
+$$('.tabs button').forEach(b => b.addEventListener('click', () => {
+  $$('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+  $('#fLogin').hidden = b.dataset.tab !== 'login'; $('#fReg').hidden = b.dataset.tab !== 'reg'; $('#rDone').hidden = true;
+}));
+$('#fLogin').addEventListener('submit', async e => {
+  e.preventDefault(); $('#lErr').textContent = '';
+  const btn = $('#fLogin button[type=submit]'); btn.disabled = true;
+  try {
+    const r = await api('login', {phone: $('#lPhone').value, email: $('#lEmail').value, pin: $('#lPin').value});
+    token = r.token; store.set(TK, token); me = r.user; $('#lPin').value = ''; await loadHome(); route();
+  } catch (err) { $('#lErr').textContent = msg(err); }
+  btn.disabled = false;
+});
+$('#fReg').addEventListener('submit', async e => {
+  e.preventDefault(); $('#rErr').textContent = '';
+  if ($('#rPin').value !== $('#rPin2').value) { $('#rErr').textContent = 'الرمزان غير متطابقين'; return; }
+  const btn = $('#fReg button[type=submit]'); btn.disabled = true;
+  try {
+    await api('register', {name: $('#rName').value, phone: $('#rPhone').value, email: $('#rEmail').value, pin: $('#rPin').value});
+    $('#fReg').reset(); $('#fReg').hidden = true; $('#rDone').hidden = false;
+    $('#lPhone').value = '';
+  } catch (err) { $('#rErr').textContent = msg(err); }
+  btn.disabled = false;
+});
+function logout(note) {
+  if (token) api('logout', {}, token).catch(() => {});
+  token = null; store.set(TK, null); me = null; V = null; location.hash = '';
+  show('vAuth'); if (note) $('#lErr').textContent = note;
+}
+$('#bOut').addEventListener('click', async () => { if (await saveNow()) logout(); });
+
+/* ---------- الرئيسية ---------- */
+async function loadHome() {
+  const r = await call('list');
+  me = r.user; schools = r.schools; renderHome();
+}
+function renderHome() {
+  $('#hName').textContent = 'مرحبًا، ' + me.name;
+  const all = schools.flatMap(s => s.visits.map(v => ({...v, school: s})));
+  const n = st => all.filter(v => v.status === st).length;
+  $('#stats').innerHTML = [['المدارس', schools.length], ['الزيارات', all.length], ['بانتظار الاعتماد', n('submitted')], ['معتمدة', n('approved')]].map(([l, c]) => `<div><b>${c}</b><span>${l}</span></div>`).join('');
+  const ret = all.filter(v => v.status === 'returned');
+  $('#alerts').innerHTML = ret.length ? `<div class="alert"><h3>زيارات أعادها رئيس القسم للتعديل</h3>${ret.map(v => `<div class="it"><p><b>${esc(v.school.name)} · الزيارة ${v.visit_no}</b><br>${esc(v.review_note || '')}</p><button type="button" class="btn sm danger" data-open="${v.id}">تعديل</button></div>`).join('')}</div>` : '';
+  if (!schools.length) {
+    $('#schools').innerHTML = `<div class="card blank"><h3>ابدأ بإضافة أول مدرسة تزورها</h3><p>بعدها تفتح لها زيارة جديدة وتعبّئ البطاقة، وتبقى زياراتها محفوظة هنا.</p><button type="button" class="btn" data-add>إضافة مدرسة</button></div>`;
+    return;
+  }
+  $('#schools').innerHTML = schools.map(s => {
+    const meta = [s.info.stage, s.info.gender, s.info.sector].filter(Boolean).join(' · ');
+    return `<section class="card school"><div class="sh"><div><h3>${esc(s.name)}</h3>${meta ? `<div class="meta">${esc(meta)}</div>` : ''}</div>
+      <div class="acts"><button type="button" class="btn sm" data-new="${s.id}">زيارة جديدة</button><button type="button" class="btn ghost sm" data-edit="${s.id}">بيانات المدرسة</button></div></div>
+      ${s.visits.length ? s.visits.map(v => `<div class="vrow"><span class="vn">الزيارة ${v.visit_no}</span>${chip(v.status)}<span class="vd">${esc(dateText(v.date)) || 'دون تاريخ'}</span>
+        <span class="acts"><button type="button" class="btn ghost sm" data-open="${v.id}">${v.status === 'draft' || v.status === 'returned' ? 'فتح وتعديل' : 'عرض'}</button><button type="button" class="btn ghost sm" data-copy="${v.id}">نسخ</button>${v.status === 'draft' ? `<button type="button" class="btn ghost sm danger" data-del="${v.id}" aria-label="حذف الزيارة">حذف</button>` : ''}</span></div>`).join('') : '<div class="empty">لا توجد زيارات بعد.</div>'}
+    </section>`;
+  }).join('');
+}
+$('#vHome').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.open) openVisit(b.dataset.open);
+  else if (b.dataset.new) { b.disabled = true; try { const r = await call('visit_new', {school_id: b.dataset.new}); openVisit(r.visit.id); } catch (err) { toast(msg(err), 1); } b.disabled = false; }
+  else if (b.dataset.edit) schoolDialog(schools.find(s => s.id === b.dataset.edit));
+  else if (b.dataset.copy) copyDialog(b.dataset.copy);
+  else if (b.dataset.del) { if (await confirmBox('حذف الزيارة؟', 'تُحذف هذه المسودة نهائيًا.', 'حذف', 1)) { try { await call('visit_delete', {id: b.dataset.del}); await loadHome(); toast('حُذفت الزيارة'); } catch (err) { toast(msg(err), 1); } } }
+  else if ('add' in b.dataset) schoolDialog();
+});
+$('#bAddSchool').addEventListener('click', () => schoolDialog());
+
+/* حوار بيانات المدرسة */
+const chipsHTML = (name, opts, single, val) => `<div class="row">${opts.map(o => { const on = Array.isArray(val) ? val.includes(o) : val === o; return `<label class="chip"><input type="checkbox" name="${name}" value="${esc(o)}"${single ? ' data-single="1"' : ''}${on ? ' checked' : ''}><span>${esc(o)}</span></label>`; }).join('')}</div>`;
+function singleChips(root) {
+  root.addEventListener('change', e => { const el = e.target; if (el.dataset.single && el.checked) $$(`input[name="${el.name}"]`, root).forEach(o => { if (o !== el) o.checked = false; }); });
+}
+const pickSingle = (root, name) => ($(`input[name="${name}"]:checked`, root) || {}).value || '';
+function schoolDialog(s) {
+  const i = (s && s.info) || {};
+  const ov = document.createElement('div'); ov.className = 'ov';
+  ov.innerHTML = `<form class="dlg fgrid" novalidate><h3>${s ? 'بيانات المدرسة' : 'إضافة مدرسة'}</h3>
+    <div><label class="lb" for="dsN">اسم المدرسة</label><input id="dsN" value="${esc(s ? s.name : '')}"></div>
+    <div><label class="lb" for="dsM">الرقم الوزاري</label><input id="dsM" inputmode="numeric" value="${esc(i.minNo || '')}"></div>
+    <div><span class="lb">الجنس</span>${chipsHTML('dg', ['بنين', 'بنات'], 1, i.gender)}</div>
+    <div><span class="lb">المرحلة</span>${chipsHTML('ds', ['ابتدائية', 'متوسطة', 'أخرى'], 1, i.stage)}</div>
+    <div><span class="lb">القطاع</span>${chipsHTML('dc', ['مكة', 'الجموم', 'الليث', 'القنفذة'], 1, i.sector || (s ? '' : (me.settings || {}).sector))}</div>
+    <div><label class="lb" for="dsP">اسم مدير/ة المدرسة</label><input id="dsP" value="${esc(i.principal || '')}"></div>
+    <div><label class="lb" for="dsL">اسم رائد النشاط</label><input id="dsL" value="${esc(i.leader || '')}"></div>
+    <div><label class="lb" for="dsC">عدد طلبة المدرسة</label><input id="dsC" inputmode="numeric" value="${esc(i.students || '')}"></div>
+    <p class="err" role="alert"></p>
+    <div class="row"><button class="btn" type="submit">حفظ</button><button class="btn ghost" type="button" data-x>إلغاء</button>${s && !s.visits.some(v => v.status !== 'draft') ? '<button class="btn ghost danger" type="button" data-del>حذف المدرسة</button>' : ''}</div></form>`;
+  document.body.appendChild(ov); singleChips(ov); $('#dsN', ov).focus();
+  ov.addEventListener('click', async e => {
+    if (e.target.closest('[data-x]') || e.target === ov) ov.remove();
+    if (e.target.closest('[data-del]') && await confirmBox('حذف المدرسة؟', 'تُحذف المدرسة ومسودات زياراتها نهائيًا.', 'حذف', 1)) {
+      try { await call('school_delete', {id: s.id}); ov.remove(); await loadHome(); toast('حُذفت المدرسة'); } catch (err) { $('.err', ov).textContent = msg(err); }
+    }
+  });
+  $('form', ov).addEventListener('submit', async e => {
+    e.preventDefault();
+    const info = {...i, minNo: $('#dsM', ov).value.trim(), gender: pickSingle(ov, 'dg'), stage: pickSingle(ov, 'ds'), sector: pickSingle(ov, 'dc'), principal: $('#dsP', ov).value.trim(), leader: $('#dsL', ov).value.trim(), students: $('#dsC', ov).value.trim()};
+    try { await call('school_save', {id: s && s.id, name: $('#dsN', ov).value, info}); ov.remove(); await loadHome(); toast('حُفظت بيانات المدرسة'); }
+    catch (err) { $('.err', ov).textContent = msg(err); }
+  });
+}
+
+/* إعداداتي: تُكتب مرة واحدة وتظهر في كل زيارة جديدة */
+function settingsDialog() {
+  const st = me.settings || {};
+  const ov = document.createElement('div'); ov.className = 'ov';
+  ov.innerHTML = `<form class="dlg fgrid" novalidate><h3>إعداداتي</h3><p style="margin:0">تُكتب مرة واحدة وتُعبّأ تلقائيًا في كل زيارة جديدة.</p>
+    <div><label class="lb" for="stN">اسم أخصائي النشاط الطلابي</label><input id="stN" value="${esc(me.name)}"></div>
+    <div><span class="lb">القطاع الذي تشرف عليه</span>${chipsHTML('stc', ['مكة', 'الجموم', 'الليث', 'القنفذة'], 1, st.sector)}</div>
+    <div><label class="lb" for="stH">اسم رئيس القسم</label><input id="stH" value="${esc(st.headName || '')}"></div>
+    <details><summary class="link">تغيير الرمز السري</summary><div class="fgrid" style="margin-top:10px">
+      <div><label class="lb" for="stO">الرمز الحالي</label><input id="stO" class="pin" type="password" inputmode="numeric" maxlength="4"></div>
+      <div><label class="lb" for="stP">الرمز الجديد</label><input id="stP" class="pin" type="password" inputmode="numeric" maxlength="4"></div></div></details>
+    <p class="muted" style="margin:0;font-size:14px">${esc(me.phone)} · <span dir="ltr">${esc(me.email)}</span></p>
+    <p class="err" role="alert"></p>
+    <div class="row"><button class="btn" type="submit">حفظ</button><button class="btn ghost" type="button" data-x>إلغاء</button></div></form>`;
+  document.body.appendChild(ov); singleChips(ov);
+  ov.addEventListener('click', e => { if (e.target.closest('[data-x]') || e.target === ov) ov.remove(); });
+  $('form', ov).addEventListener('submit', async e => {
+    e.preventDefault();
+    try {
+      if ($('#stP', ov).value) await call('change_pin', {old: $('#stO', ov).value, pin: $('#stP', ov).value});
+      const r = await call('settings', {name: $('#stN', ov).value, settings: {sector: pickSingle(ov, 'stc'), headName: $('#stH', ov).value.trim()}});
+      me = r.user; ov.remove(); toast('حُفظت إعداداتك'); if (!$('#vHome').hidden) renderHome();
+    } catch (err) { $('.err', ov).textContent = msg(err); }
+  });
+}
+$('#bSettings').addEventListener('click', settingsDialog);
+
+/* نسخ زيارة إلى زيارة جديدة (للمدرسة نفسها أو غيرها) */
+function copyDialog(id) {
+  const src = schools.find(s => s.visits.some(v => v.id === id)) || (V && schools.find(s => s.id === V.school_id));
+  const ov = document.createElement('div'); ov.className = 'ov';
+  ov.innerHTML = `<form class="dlg fgrid"><h3>نسخ الزيارة لزيارة جديدة</h3><p style="margin:0">تُنسخ التعبئة كاملة عدا تاريخ الزيارة ورقمها والمواعيد، وتبدأ الزيارة الجديدة مسودة.</p>
+    <div><label class="lb" for="cpS">إلى مدرسة</label><select id="cpS">${schools.map(s => `<option value="${s.id}"${src && s.id === src.id ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}</select></div>
+    <p class="err" role="alert"></p><div class="row"><button class="btn" type="submit">نسخ وفتح الزيارة الجديدة</button><button class="btn ghost" type="button" data-x>إلغاء</button></div></form>`;
+  document.body.appendChild(ov);
+  ov.addEventListener('click', e => { if (e.target.closest('[data-x]') || e.target === ov) ov.remove(); });
+  $('form', ov).addEventListener('submit', async e => {
+    e.preventDefault();
+    try { if (!(await saveNow())) throw {code: 'net'}; const r = await call('visit_copy', {id, school_id: $('#cpS', ov).value}); ov.remove(); await loadHome(); openVisit(r.id); toast('نُسخت الزيارة'); }
+    catch (err) { $('.err', ov).textContent = msg(err); }
+  });
+}
+
+/* ---------- نموذج الزيارة ---------- */
+function fieldHTML(f) {
+  if (f.sub) return `<h3 class="sub">${esc(f.sub)}</h3>`;
+  const id = 'f_' + f.k;
+  if (f.r || f.c) {
+    const many = (f.r || f.c).length > 3;
+    return `<fieldset class="fld${f.full || many ? ' full' : ''}"><legend>${esc(f.l)}${f.c ? '<small>يمكن اختيار أكثر من خيار</small>' : ''}</legend>${chipsHTML(f.k, f.r || f.c, !!f.r)}${f.other ? `<input data-k="${f.k}_other" placeholder="اكتب الممارسة الأخرى" hidden aria-label="الممارسة الأخرى">` : ''}</fieldset>`;
+  }
+  if (f.date) return `<div class="fld"><label for="${id}">${esc(f.l)}</label><div class="date" data-date="${f.k}"><input id="${id}" data-p="d" inputmode="numeric" maxlength="2" placeholder="يوم" aria-label="اليوم"><span>/</span><input data-p="m" inputmode="numeric" maxlength="2" placeholder="شهر" aria-label="الشهر"><span>/</span><input data-p="y" inputmode="numeric" maxlength="4" placeholder="سنة" aria-label="السنة"><span class="wd"></span></div></div>`;
+  if (f.ai) return `<div class="fld ai full" data-ai="${f.k}"><label for="${id}">${esc(f.l)}</label><textarea id="${id}" data-k="${f.k}" rows="3" placeholder="${esc(f.ph || 'اكتب بكلماتك، ثم اضغط «صياغة تربوية»')}"></textarea>
+    <div class="aibar"><button type="button" class="btn ghost sm" data-act="re">${SPARK}صياغة تربوية</button>${f.from ? `<button type="button" class="btn ghost sm" data-act="sg">${SPARK}اقتراح إجراء</button>` : ''}<button type="button" class="btn ghost sm" data-act="undo" hidden>تراجع عن الصياغة</button></div>
+    <div class="sugg" hidden aria-live="polite"><p class="out"></p><div class="sbtn"><button type="button" class="btn sm" data-act="ok">اعتماد الصياغة</button><button type="button" class="btn ghost sm" data-act="again">صياغة أخرى</button><button type="button" class="btn ghost sm" data-act="no">إلغاء</button></div></div></div>`;
+  return `<div class="fld"><label for="${id}">${esc(f.l)}</label><input id="${id}" data-k="${f.k}"${f.num ? ' inputmode="numeric"' : ''}${f.ph ? ` placeholder="${esc(f.ph)}"` : ''}>${f.auto ? '<small class="hint">يُستنتج من جدول النتائج، ويمكن تعديله</small>' : ''}</div>`;
+}
+const testsHTML = () => `<p class="warn">تنبيه: يتم مراعاة الصفوف المستهدفة في المرحلة الابتدائية (الصف الثالث والصف السادس الابتدائي)</p><div class="tests full">${DOMAINS.map(([dk, dn]) => `<div class="dom"><h3>${dn}</h3><div class="g">${COLS.map(([ck, cn, auto]) => `<div><label for="t_${dk}_${ck}">${cn}</label><input id="t_${dk}_${ck}" data-t="${dk}.${ck}" inputmode="decimal"${auto ? ' class="auto"' : ''}></div>`).join('')}</div></div>`).join('')}</div>
+  <p class="note">«التحسن الفعلي» = الفتري − التشخيصي، و«نسبة التحسن الكلية» = (الختامي − التشخيصي) ÷ التشخيصي × ١٠٠. تُحسبان تلقائيًا ويمكنك كتابة غيرهما.</p>`;
+const indHTML = () => INDS.map(([g, t], i) => `${g ? `<div class="grp">${g}</div>` : ''}<div class="ind full"><p><b>${i + 1}.</b> ${t}</p>${chipsHTML('ind' + i, IND_OPTS, true)}<input data-k="ind${i}n" placeholder="الشاهد / الملاحظات" aria-label="الشاهد أو الملاحظات للمؤشر ${i + 1}"></div>`).join('');
+const tlHTML = () => `<details class="tl"><summary>عرض الخط الزمني المعتمد (يُطبع مع البطاقة)</summary><div class="tlist">${TL.map(([m, a]) => `<div><b>${m} · زيارتان</b>${esc(a).replace(/\n/g, '<br>')}</div>`).join('')}</div></details><h3 class="sub">الاعتماد</h3>`;
+$('#form').innerHTML = SECTIONS.map(s => `<section class="sec" id="${s.id}"><h2>${s.t}</h2><div class="body">${s.note ? `<p class="note">${s.note}</p>` : ''}${s.tests ? testsHTML() : ''}${s.ind ? indHTML() : ''}${s.tl ? tlHTML() : ''}${(s.f || []).map(fieldHTML).join('')}</div></section>`).join('');
+$('#nav').innerHTML = SECTIONS.map((s, i) => `<button type="button" data-go="${s.id}">${i + 1}. ${s.n}</button>`).join('');
+$('#nav').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) document.getElementById(b.dataset.go).scrollIntoView({behavior: 'smooth', block: 'start'}); });
+singleChips($('#form'));
+
+function fill() {
+  $$('#form [data-k]').forEach(el => { el.value = S[el.dataset.k] ?? ''; });
+  $$('#form .chip input').forEach(el => { const v = S[el.name]; el.checked = Array.isArray(v) ? v.includes(el.value) : v === el.value; });
+  $$('#form [data-date]').forEach(box => { const v = S[box.dataset.date] || {}; $$('input', box).forEach(i => { i.value = v[i.dataset.p] ?? (i.dataset.p === 'y' ? '1448' : ''); }); showWd(box); });
+  $$('#form [data-t]').forEach(el => { const [d, c] = el.dataset.t.split('.'); el.value = (S.t[d] || {})[c] ?? ''; });
+  $('[data-k="practices_other"]').hidden = !(S.practices || []).includes('أخرى');
+  $$('#form .sugg').forEach(x => x.hidden = true); $$('#form [data-act="undo"]').forEach(x => x.hidden = true);
+  calc();
+}
+function showWd(box) {
+  const k = box.dataset.date, v = S[k] || {}, el = $('.wd', box);
+  el.classList.remove('bad'); el.textContent = '';
+  if (!v.d || !v.m) return;
+  const w = weekdayOf(v.d, v.m, v.y || 1448);
+  if (w === null || w === '') { el.textContent = 'تحقق من التاريخ'; el.classList.add('bad'); }
+  else el.textContent = hijri(v.d, v.m, v.y || 1448, FIELDS[k].wd ? w : '');
+}
+const num = v => { const n = parseFloat(String(v ?? '').replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[%٪,]/g, '')); return isFinite(n) ? n : null; };
+function calc() {
+  const res = [];
+  DOMAINS.forEach(([dk, dn]) => {
+    const r = S.t[dk] = S.t[dk] || {};
+    const d = num(r.d), f = num(r.f), fi = num(r.fi);
+    if (!S.tm[dk + '.a']) r.a = d !== null && f !== null ? String(+(f - d).toFixed(2)) : '';
+    if (!S.tm[dk + '.p']) r.p = d && fi !== null ? String(+((fi - d) / d * 100).toFixed(1)) + '%' : '';
+    ['a', 'p'].forEach(c => { const el = $(`[data-t="${dk}.${c}"]`); if (el && document.activeElement !== el) el.value = r[c]; });
+    const score = num(r.p) ?? num(r.a);
+    if (score !== null) res.push([dn, score]);
+  });
+  if (res.length >= 2) {
+    res.sort((a, b) => b[1] - a[1]);
+    if (!S.tm.top) S.topDomain = res[0][0];
+    if (!S.tm.low) S.lowDomain = res[0][1] === res[res.length - 1][1] ? '' : res[res.length - 1][0];
+  } else { if (!S.tm.top) S.topDomain = ''; if (!S.tm.low) S.lowDomain = ''; }
+  ['topDomain', 'lowDomain'].forEach(k => { const el = $('#f_' + k); if (el && document.activeElement !== el) el.value = S[k] || ''; });
+}
+const editable = () => V && (V.status === 'draft' || V.status === 'returned');
+
+$('#form').addEventListener('input', e => {
+  if (!editable()) return;
+  const el = e.target;
+  if (el.dataset.k) {
+    S[el.dataset.k] = el.value;
+    if (el.dataset.k === 'topDomain') S.tm.top = el.value !== '';
+    if (el.dataset.k === 'lowDomain') S.tm.low = el.value !== '';
+  } else if (el.dataset.t) {
+    const [d, c] = el.dataset.t.split('.');
+    S.t[d] = S.t[d] || {}; S.t[d][c] = el.value;
+    if (c === 'a' || c === 'p') S.tm[el.dataset.t] = el.value !== '';
+    calc();
+  } else if (el.dataset.p) {
+    const box = el.closest('[data-date]'), k = box.dataset.date;
+    S[k] = S[k] || {}; S[k][el.dataset.p] = el.value.replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g, '');
+    showWd(box);
+  } else return;
+  dirty();
+});
+$('#form').addEventListener('change', e => {
+  const el = e.target;
+  if (!el.closest('.chip') || !editable()) return;
+  const name = el.name;
+  S[name] = el.dataset.single ? (el.checked ? el.value : '') : $$(`#form .chip input[name="${name}"]:checked`).map(o => o.value);
+  if (name === 'practices') { const o = $('[data-k="practices_other"]'); o.hidden = !S.practices.includes('أخرى'); if (!o.hidden) o.focus(); }
+  dirty();
+});
+
+/* الحفظ التلقائي في الخادم */
+let saveT = 0, isDirty = false, saving = null;
+const setSave = t => { $('#vSave').textContent = t; };
+function dirty() { isDirty = true; setSave('تعديلات لم تُحفظ'); clearTimeout(saveT); saveT = setTimeout(saveNow, 1200); }
+async function saveNow() {
+  clearTimeout(saveT);
+  if (saving) await saving;
+  if (!isDirty || !V || !editable()) return true;
+  isDirty = false; setSave('جارٍ الحفظ…');
+  saving = call('visit_save', {id: V.id, data: S}).then(() => { setSave('حُفظت ✓'); return true; })
+    .catch(err => { isDirty = true; setSave('لم تُحفظ، تُعاد المحاولة'); if (err.code === 'net' || err.code === 'server') saveT = setTimeout(saveNow, 8000); else toast(msg(err), 1); return false; });
+  const ok = await saving; saving = null; return ok;
+}
+addEventListener('beforeunload', e => { if (isDirty) { e.preventDefault(); e.returnValue = ''; } });
+
+/* الصياغة التربوية */
+const prevVal = {};
+async function runAI(box, mode, avoid) {
+  const k = box.dataset.ai, f = FIELDS[k], ta = $('textarea', box), sg = $('.sugg', box), out = $('.out', sg);
+  const text = ta.value.trim().slice(0, 1200), source = f.from ? String(S[f.from] || '').trim().slice(0, 1200) : '';
+  if (mode === 're' && !text) { ta.focus(); ta.placeholder = 'اكتب هنا بكلماتك أولًا، ثم اضغط «صياغة تربوية»'; return; }
+  if (mode === 'sg' && !source) { sg.hidden = false; sg.className = 'sugg err'; out.textContent = `اكتب «${FIELDS[f.from].l}» أولًا ليُقترح إجراء يناسبه.`; $('.sbtn', sg).hidden = true; return; }
+  sg.hidden = false; sg.className = 'sugg wait'; $('.sbtn', sg).hidden = true;
+  out.innerHTML = '<span class="spin"></span>جارٍ الصياغة…';
+  $$('.aibar button', box).forEach(b => b.disabled = true);
+  try {
+    const r = await call('rephrase', {mode: mode === 'sg' ? 'suggest' : 'rephrase', label: f.l, text, source, avoid: avoid || '', stage: S.stage || ''});
+    const res = String(r.text || '').trim().replace(/^[«"“]+|[»"”]+$/g, '').replace(/\n{2,}/g, '\n').trim();
+    sg.className = 'sugg'; out.textContent = res; box.dataset.mode = mode; $('.sbtn', sg).hidden = false;
+  } catch (e) { sg.className = 'sugg err'; out.textContent = msg(e); }
+  finally { $$('.aibar button', box).forEach(b => b.disabled = false); }
+}
+$('#form').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b || !editable()) return;
+  const box = b.closest('[data-ai]'), k = box.dataset.ai, ta = $('textarea', box), sg = $('.sugg', box), act = b.dataset.act;
+  if (act === 're' || act === 'sg') runAI(box, act);
+  else if (act === 'again') runAI(box, box.dataset.mode || 're', $('.out', sg).textContent);
+  else if (act === 'no') sg.hidden = true;
+  else if (act === 'ok') { prevVal[k] = ta.value; ta.value = $('.out', sg).textContent; S[k] = ta.value; dirty(); sg.hidden = true; $('[data-act="undo"]', box).hidden = false; }
+  else if (act === 'undo') { ta.value = prevVal[k] ?? ''; S[k] = ta.value; dirty(); b.hidden = true; }
+});
+
+/* فتح الزيارة وحالتها */
+async function openVisit(id) {
+  if (V && V.id !== id && !(await saveNow())) { toast('لم تُحفظ الزيارة الحالية، حاول مرة أخرى', 1); return; }
+  try {
+    const r = await call('visit_get', {id});
+    V = r.visit; V.schoolName = r.school.name; me = r.user || me;
+    S = V.data || {}; S.t = S.t || {}; S.tm = S.tm || {};
+    isDirty = false; setSave(editable() ? '' : '');
+    if (location.hash !== '#v=' + id) history.replaceState(null, '', '#v=' + id);
+    renderVisitHead(); fill(); show('vVisit');
+  } catch (err) { toast(msg(err), 1); location.hash = ''; }
+}
+function renderVisitHead() {
+  $('#vTitle').textContent = `${V.schoolName} · الزيارة ${V.visit_no}`;
+  $('#vChip').innerHTML = chip(V.status);
+  const ro = !editable();
+  $('#form').classList.toggle('ro', ro); $('#howto').hidden = ro;
+  $$('#form input, #form textarea').forEach(el => el.disabled = ro);
+  $('#bSubmit').hidden = ro;
+  let h = '';
+  if (V.status === 'returned') h = `<div class="banner ret"><p><b>أعادها ${esc(V.reviewer_name || 'رئيس القسم')} للتعديل:</b> ${esc(V.review_note || '')}</p></div>`;
+  else if (V.status === 'submitted') h = `<div class="banner sub"><p><b>مرفوعة بانتظار الاعتماد.</b> لا يمكن تعديلها الآن، ويمكنك سحبها للتعديل قبل مراجعتها.</p><button type="button" class="btn sm ghost" id="bWithdraw">سحب للتعديل</button></div>`;
+  else if (V.status === 'approved') h = `<div class="banner ok"><p><b>معتمدة</b> من ${esc(V.reviewer_name || 'رئيس القسم')} ${V.reviewed_at ? '· ' + esc(T.hijriOf(V.reviewed_at)) : ''}${V.review_note ? '<br>' + esc(V.review_note) : ''}</p></div>`;
+  $('#vBanner').innerHTML = h;
+  const w = $('#bWithdraw');
+  if (w) w.addEventListener('click', async () => { try { await call('visit_withdraw', {id: V.id}); await openVisit(V.id); toast('سُحبت الزيارة، يمكنك تعديلها الآن'); } catch (err) { toast(msg(err), 1); } });
+}
+$('#bBack').addEventListener('click', async () => {
+  if (!(await saveNow())) { if (!(await confirmBox('لم تُحفظ آخر التعديلات', 'تعذّر الحفظ بسبب الاتصال. هل تخرج من الزيارة وتفقد آخر التعديلات؟', 'خروج', 1))) return; isDirty = false; }
+  V = null; history.replaceState(null, '', location.pathname); await loadHome().catch(() => {}); show('vHome');
+});
+$('#bSubmit').addEventListener('click', async () => {
+  if (!S.vdate || !S.vdate.d || !S.vdate.m) { toast('اكتب يوم وتاريخ الزيارة أولًا', 1); document.getElementById('f_vdate').focus(); return; }
+  if (!(await confirmBox('رفع الزيارة للاعتماد؟', 'تصل البطاقة إلى رئيس القسم، ولا تُعدّل بعد ذلك إلا إذا سحبتها قبل مراجعتها أو أُعيدت إليك.', 'رفع للاعتماد'))) return;
+  if (!(await saveNow())) { toast('تعذّر الحفظ، تحقق من الاتصال ثم حاول', 1); return; }
+  try { await call('visit_submit', {id: V.id}); await openVisit(V.id); toast('رُفعت الزيارة للاعتماد'); } catch (err) { toast(msg(err), 1); }
+});
+$('#bPrev').addEventListener('click', async () => { await saveNow(); preview(sheetHTML(S, V), `${V.schoolName} · الزيارة ${V.visit_no}`); });
+$('#bCopy').addEventListener('click', () => copyDialog(V.id));
+
+/* التنقل والبدء */
+function route() {
+  const m = location.hash.match(/^#v=([0-9a-f-]{36})$/);
+  if (m) openVisit(m[1]); else show('vHome');
+}
+addEventListener('hashchange', () => { if (token) route(); });
+(async () => {
+  if (!token) { show('vAuth'); return; }
+  try { await loadHome(); route(); } catch (e) { if (!$('#vAuth').hidden) return; show('vAuth'); $('#lErr').textContent = msg(e); }
+})();
+}
+</script>
+</body>
+</html>
